@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Maison | Restaurant POS Prototype</title>
+
+<style>
+:root {
+    --ink: #30271f;
+    --dark: #211a16;
+    --gold: #c5a46d;
+    --cream: #f5f0e8;
+    --paper: #fffdf8;
+    --line: #e7ddcf;
+    --green: #39734c;
+    --red: #a94442;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: linear-gradient(120deg, var(--dark), #493629);
+    color: white;
+    padding: 20px 25px;
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font: bold 25px Georgia, serif;
+    margin: 0;
+}
+
+header p {
+    color: #dfd1bd;
+    margin-bottom: 0;
+}
+
+.pill {
+    background: #59452e;
+    color: #f6e8cf;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.shell {
+    max-width: 1440px;
+    margin: auto;
+    padding: 20px;
+}
+
+.notice {
+    background: #fff4d9;
+    border: 1px solid #e4c77f;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: bold;
+}
+
+.tabs button.active,
+.primary {
+    background: var(--ink);
+    color: white;
+}
+
+.gold {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.danger {
+    color: var(--red);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    gap: 16px;
+}
+
+.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font: normal 25px Georgia, serif;
+    margin-top: 0;
+}
+
+.muted { color: #786e63; }
+.small { font-size: 12px; }
+
+.tools {
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font: inherit;
+    max-width: 100%;
+}
+
+.tools input { flex: 1; min-width: 160px; }
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+}
+
+.product {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px;
+}
+
+.product strong {
+    display: block;
+    min-height: 36px;
+}
+
+.price {
+    color: #8a6739;
+    font-weight: bold;
+    margin: 9px 0;
+}
+
+.product button { width: 100%; }
+
+.field {
+    display: grid;
+    gap: 5px;
+    margin: 12px 0;
+}
+
+.field input, .field select { width: 100%; }
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8a6739;
+}
+
+.cartline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.qty button { padding: 5px 9px; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.metric {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.ticket, .tablebox {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.ticket { border-left: 4px solid var(--gold); }
+.ticket.ready { border-left-color: var(--green); }
+
+.tablegrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+}
+
+.tablebox { text-align: center; }
+.tablebox strong {
+    display: block;
+    font: 22px Georgia, serif;
+    margin-bottom: 8px;
+}
+
+.available { color: var(--green); }
+.occupied { color: var(--red); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+th { background: #f2eadf; }
+
+#receipt {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.receiptbox {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    width: 360px;
+    max-width: 100%;
+}
+
+@media(max-width:800px) {
+    .grid { grid-template-columns: 1fr; }
+    .shell { padding: 12px; }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    #receipt, #receipt * { visibility: visible; }
+    #receipt {
+        display: flex !important;
+        position: absolute;
+        inset: 0;
+        background: white;
+    }
+    .receipt-actions { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>LA MAISON RESTAURANT</h1>
+        <p>Restaurant Point of Sale System</p>
+    </div>
+    <span class="pill">PRESENTATION DEMO</span>
+</header>
+
+<main class="shell">
+
+<div class="notice">
+    <strong>Prototype notice:</strong>
+    This demonstration stores sample transactions in this browser.
+    It is separate from the main Firebase website.
+</div>
+
+<div class="tabs">
+    <button class="active" data-tab="cashier">Cashier POS</button>
+    <button data-tab="kitchen">Kitchen Display</button>
+    <button data-tab="tables">Table Management</button>
+    <button data-tab="owner">Owner Overview</button>
+</div>
+
+<section id="cashier" class="panel active">
+
+<div class="grid">
+
+<div class="card">
+    <h2>New Order</h2>
+    <p class="muted small">Select menu items to add to the order.</p>
+
+    <div class="tools">
+        <input id="search" placeholder="Search menu...">
+
+        <select id="category">
+            <option value="all">All categories</option>
+            <option>Appetizer</option>
+            <option>Salad</option>
+            <option>Main Course</option>
+            <option>Dessert</option>
+            <option>Beverage</option>
+            <option>Wine</option>
+        </select>
+    </div>
+
+    <div class="products" id="products"></div>
+</div>
+
+<div class="card">
+    <h2>Current Ticket</h2>
+
+    <div class="field">
+        <label for="service">Order Type</label>
+        <select id="service">
+            <option>Dine-in</option>
+            <option>Takeaway</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="tableNo">Table</label>
+        <select id="tableNo">
+            <option value="">Choose table</option>
+        </select>
+    </div>
+
+    <div id="cart">
+        <p class="muted">No items added yet.</p>
+    </div>
+
+    <div class="row">
+        <span>Subtotal</span>
+        <strong id="subtotal">₱0.00</strong>
+    </div>
+
+    <div class="row">
+        <span>Discount</span>
+        <select id="discount">
+            <option value="0">None</option>
+            <option value="5">Promo 5%</option>
+            <option value="10">Promo 10%</option>
+            <option value="15">Promo 15%</option>
+        </select>
+    </div>
+
+    <div class="row">
+        <span>Total</span>
+        <span class="total" id="total">₱0.00</span>
+    </div>
+
+    <div class="field">
+        <label for="payment">Payment Method</label>
+        <select id="payment">
+            <option>Cash</option>
+            <option>GCash</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="paid">Amount Received (₱)</label>
+        <input id="paid" type="number" min="0" step=".01">
+    </div>
+
+    <div class="row">
+        <span>Change</span>
+        <strong id="change">₱0.00</strong>
+    </div>
+
+    <button class="primary" id="checkout" style="width:100%">
+        Complete Payment &amp; Send to Kitchen
+    </button>
+
+    <button id="clear" style="width:100%;margin-top:8px">
+        Clear Ticket
+    </button>
+</div>
+
+</div>
+</section>
+
+<section id="kitchen" class="panel">
+    <div class="card">
+        <h2>Kitchen Order Display</h2>
+        <p class="muted small">View paid orders and update their preparation status.</p>
+        <div id="kitchenList"></div>
+    </div>
+</section>
+
+<section id="tables" class="panel">
+    <div class="card">
+        <h2>Dining Tables</h2>
+        <p class="muted small">Monitor available and occupied tables.</p>
+        <div id="tableGrid" class="tablegrid"></div>
+    </div>
+</section>
+
+<section id="owner" class="panel">
+    <div class="card">
+        <h2>Owner Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <span class="muted small">Today's Sales</span>
+                <div class="metric" id="sales">₱0.00</div>
+            </div>
+
+            <div class="card">
+                <span class="muted small">Orders</span>
+                <div class="metric" id="orders">0</div>
+            </div>
+
+            <div class="card">
+                <span class="muted small">Average Order</span>
+                <div class="metric" id="average">₱0.00</div>
+            </div>
+
+            <div class="card">
+                <span class="muted small">Kitchen Pending</span>
+                <div class="metric" id="pending">0</div>
+            </div>
+        </div>
+
+        <h3>Recent Transactions</h3>
+
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Time</th>
+                        <th>Type</th>
+                        <th>Payment</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions"></tbody>
+            </table>
+        </div>
+
+        <button class="danger" id="reset" style="margin-top:15px">
+            Reset Presentation Demo Data
+        </button>
+    </div>
+</section>
+
+</main>
+
+<div id="receipt">
+    <div class="receiptbox">
+        <h2 style="text-align:center">LA MAISON</h2>
+        <p style="text-align:center">CUSTOMER RECEIPT</p>
+        <hr>
+        <div id="receiptContent"></div>
+        <hr>
+        <p style="text-align:center">Thank you for dining with us!</p>
+        <div class="receipt-actions">
+            <button class="primary" onclick="window.print()">Print</button>
+            <button id="closeReceipt">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const MENU = [
+    {name:"Bruschetta",cat:"Appetizer",price:350},
+    {name:"Caesar Salad",cat:"Salad",price:250},
+    {name:"Salmon Salad",cat:"Salad",price:320},
+    {name:"Greek Salad",cat:"Salad",price:230},
+    {name:"Grilled Tuna Steak",cat:"Main Course",price:720},
+    {name:"Fettuccine Alfredo",cat:"Main Course",price:380},
+    {name:"Grilled Salmon with Lemon Butter Sauce",cat:"Main Course",price:700},
+    {name:"Honey Glazed Salmon",cat:"Main Course",price:650},
+    {name:"Creamy Tuscan Salmon",cat:"Main Course",price:530},
+    {name:"Crème Brûlée",cat:"Dessert",price:220},
+    {name:"Iced Lemon Tea",cat:"Beverage",price:150},
+    {name:"Chardonnay",cat:"Wine",price:320},
+    {name:"Sauvignon Blanc",cat:"Wine",price:280}
+];
+
+const STORAGE_KEY = "laMaisonPrototypeOrdersV1";
+let cart = [];
+
+const money = amount =>
+    "₱" + Number(amount || 0).toFixed(2);
+
+function getOrders() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveOrders(orders) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+}
+
+function calculateTotal() {
+    const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.qty, 0
+    );
+
+    const discountRate =
+        Number(document.getElementById("discount").value) / 100;
+
+    const discount = subtotal * discountRate;
+
+    return {
+        subtotal,
+        discount,
+        total: subtotal - discount
+    };
+}
+
+function renderProducts() {
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const category = document.getElementById("category").value;
+
+    const filtered = MENU.filter(item =>
+        (category === "all" || item.cat === category) &&
+        item.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("products").innerHTML =
+        filtered.map(item => `
+            <div class="product">
+                <strong>${item.name}</strong>
+                <div class="muted small">${item.cat}</div>
+                <div class="price">${money(item.price)}</div>
+                <button class="gold" data-add="${item.name}">
+                    Add Item +
+                </button>
+            </div>
+        `).join("") || "<p>No matching menu items.</p>";
+}
+
+function renderCart() {
+    const cartElement = document.getElementById("cart");
+
+    if (cart.length === 0) {
+        cartElement.innerHTML =
+            '<p class="muted">No items added yet.</p>';
+    } else {
+        cartElement.innerHTML = cart.map((item, index) => `
+            <div class="cartline">
+                <div>
+                    <strong>${item.name}</strong>
+                    <div class="small muted">
+                        ${money(item.price)} each
+                    </div>
+                </div>
+
+                <div class="qty">
+                    <button data-minus="${index}">−</button>
+                    <b>${item.qty}</b>
+                    <button data-plus="${index}">+</button>
+                    <button class="danger" data-remove="${index}">×</button>
+                </div>
+
+                <strong>${money(item.price * item.qty)}</strong>
+            </div>
+        `).join("");
+    }
+
+    const totals = calculateTotal();
+
+    document.getElementById("subtotal").textContent =
+        money(totals.subtotal);
+
+    document.getElementById("total").textContent =
+        money(totals.total);
+
+    calculateChange();
+}
+
+function calculateChange() {
+    const total = calculateTotal().total;
+    const paid = Number(document.getElementById("paid").value || 0);
+    const method = document.getElementById("payment").value;
+
+    const change = method === "Cash"
+        ? Math.max(0, paid - total)
+        : 0;
+
+    document.getElementById("change").textContent =
+        money(change);
+}
+
+function renderKitchen() {
+    const orders = getOrders()
+        .filter(order => order.status !== "Closed")
+        .reverse();
+
+    const container = document.getElementById("kitchenList");
+
+    if (orders.length === 0) {
+        container.innerHTML =
+            '<p class="muted">No active kitchen orders yet.</p>';
+        return;
+    }
+
+    container.innerHTML = orders.map(order => `
+        <article class="ticket ${order.status === "Ready" ? "ready" : ""}">
+            <div class="row">
+                <h3>Order ${order.id}</h3>
+                <strong>${order.status}</strong>
+            </div>
+
+            <p class="small muted">
+                ${order.type}
+                ${order.table ? " • Table " + order.table : ""}
+                • ${new Date(order.time).toLocaleTimeString()}
+            </p>
+
+            ${order.items.map(item => `
+                <div class="row">
+                    <span>${item.qty} × ${item.name}</span>
+                    <strong>${money(item.price * item.qty)}</strong>
+                </div>
+            `).join("")}
+
+            <div class="row">
+                <strong>Total</strong>
+                <strong>${money(order.total)}</strong>
+            </div>
+
+            ${order.status === "Preparing"
+                ? `<button class="gold" data-ready="${order.id}">
+                    Mark Ready
+                   </button>`
+                : `<button data-close="${order.id}">
+                    Complete / Close Order
+                   </button>`
+            }
+        </article>
+    `).join("");
+}
+
+function renderTables() {
+    const orders = getOrders();
+
+    const activeOrders = orders.filter(order =>
+        order.type === "Dine-in" &&
+        order.status !== "Closed"
+    );
+
+    document.getElementById("tableGrid").innerHTML =
+        Array.from({length: 12}, (_, index) => {
+            const number = String(index + 1);
+
+            const order = activeOrders.find(item =>
+                item.table === number
+            );
+
+            return `
+                <div class="tablebox">
+                    <strong>Table ${number}</strong>
+
+                    <b class="${order ? "occupied" : "available"}">
+                        ${order ? "Occupied" : "Available"}
+                    </b>
+
+                    ${order
+                        ? `<p class="small">Order ${order.id}</p>
+                           <button data-free="${number}">
+                               Mark Available
+                           </button>`
+                        : ""
+                    }
+                </div>
+            `;
+        }).join("");
+
+    document.getElementById("tableNo").innerHTML =
+        '<option value="">Choose table</option>' +
+        Array.from({length: 12}, (_, index) =>
+            `<option value="${index + 1}">
+                Table ${index + 1}
+            </option>`
+        ).join("");
+}
+
+function renderOwner() {
+    const orders = getOrders();
+
+    const today = new Date().toDateString();
+
+    const todaysOrders = orders.filter(order =>
+        new Date(order.time).toDateString() === today
+    );
+
+    const sales = todaysOrders.reduce(
+        (sum, order) => sum + order.total, 0
+    );
+
+    document.getElementById("sales").textContent =
+        money(sales);
+
+    document.getElementById("orders").textContent =
+        todaysOrders.length;
+
+    document.getElementById("average").textContent =
+        money(todaysOrders.length ? sales / todaysOrders.length : 0);
+
+    document.getElementById("pending").textContent =
+        orders.filter(order => order.status === "Preparing").length;
+
+    document.getElementById("transactions").innerHTML =
+        orders.slice().reverse().slice(0, 15).map(order => `
+            <tr>
+                <td>${order.id}</td>
+                <td>${new Date(order.time).toLocaleTimeString()}</td>
+                <td>${order.type}</td>
+                <td>${order.payment}</td>
+                <td>${money(order.total)}</td>
+            </tr>
+        `).join("") ||
+        '<tr><td colspan="5">No transactions yet.</td></tr>';
+}
+
+function refreshAll() {
+    renderKitchen();
+    renderTables();
+    renderOwner();
+}
+
+// Add menu item
+document.getElementById("products").addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
+
+    if (!button) return;
+
+    const item = MENU.find(product =>
+        product.name === button.dataset.add
+    );
+
+    if (!item) return;
+
+    const existing = cart.find(product =>
+        product.name === item.name
+    );
+
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({...item, qty: 1});
+    }
+
+    renderCart();
+});
+
+// Change quantity or remove item
+document.getElementById("cart").addEventListener("click", event => {
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const index = Number(
+        button.dataset.plus ??
+        button.dataset.minus ??
+        button.dataset.remove
+    );
+
+    if (button.dataset.plus !== undefined) {
+        cart[index].qty++;
+    }
+
+    if (button.dataset.minus !== undefined) {
+        cart[index].qty--;
+
+        if (cart[index].qty <= 0) {
+            cart.splice(index, 1);
+        }
+    }
+
+    if (button.dataset.remove !== undefined) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+});
+
+// Search and category
+document.getElementById("search")
+    .addEventListener("input", renderProducts);
+
+document.getElementById("category")
+    .addEventListener("change", renderProducts);
+
+// Payment and discount
+["discount", "paid", "payment"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+        renderCart();
+    });
+});
+
+// Order type
+document.getElementById("service").addEventListener("change", () => {
+    const isDineIn =
+        document.getElementById("service").value === "Dine-in";
+
+    document.getElementById("tableNo").disabled = !isDineIn;
+
+    if (!isDineIn) {
+        document.getElementById("tableNo").value = "";
+    }
+});
+
+// Clear ticket
+document.getElementById("clear").onclick = () => {
+    cart = [];
+
+    document.getElementById("paid").value = "";
+    document.getElementById("discount").value = "0";
+
+    renderCart();
+};
+
+// Complete payment
+document.getElementById("checkout").onclick = () => {
+    if (cart.length === 0) {
+        alert("Please add menu items first.");
+        return;
+    }
+
+    const totals = calculateTotal();
+
+    const method = document.getElementById("payment").value;
+    const paid = Number(document.getElementById("paid").value);
+
+    const type = document.getElementById("service").value;
+    const table = document.getElementById("tableNo").value;
+
+    if (type === "Dine-in" && !table) {
+        alert("Please select a table for dine-in.");
+        return;
+    }
+
+    if (!Number.isFinite(paid) || paid <= 0) {
+        alert("Please enter a valid payment amount.");
+        return;
+    }
+
+    if (paid < totals.total) {
+        alert("Insufficient payment. Please check the amount.");
+        return;
+    }
+
+    if (
+        method === "GCash" &&
+        paid !== Number(totals.total.toFixed(2))
+    ) {
+        alert("Please enter the exact total for GCash.");
+        return;
+    }
+
+    const existingOrders = getOrders();
+
+    if (
+        type === "Dine-in" &&
+        existingOrders.some(order =>
+            order.type === "Dine-in" &&
+            order.table === table &&
+            order.status !== "Closed"
+        )
+    ) {
+        alert("This table is occupied. Please choose another.");
+        return;
+    }
+
+    const orderId =
+        "LM-" + String(Date.now()).slice(-6);
+
+    const newOrder = {
+        id: orderId,
+        time: new Date().toISOString(),
+        type,
+        table: type === "Dine-in" ? table : "",
+        items: cart.map(item => ({...item})),
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        total: totals.total,
+        payment: method,
+        paid,
+        change: method === "Cash" ? paid - totals.total : 0,
+        status: "Preparing"
+    };
+
+    existingOrders.push(newOrder);
+    saveOrders(existingOrders);
+
+    document.getElementById("receiptContent").innerHTML = `
+        <p>Order: ${orderId}</p>
+        <p>${new Date(newOrder.time).toLocaleString()}</p>
+        <p>${type} ${newOrder.table ? " • Table " + newOrder.table : ""}</p>
+        <hr>
+
+        ${newOrder.items.map(item => `
+            <div class="row">
+                <span>${item.qty} × ${item.name}</span>
+                <strong>${money(item.qty * item.price)}</strong>
+            </div>
+        `).join("")}
+
+        <hr>
+        <p>Subtotal: ${money(newOrder.subtotal)}</p>
+        <p>Discount: −${money(newOrder.discount)}</p>
+        <h3>Total: ${money(newOrder.total)}</h3>
+        <p>Payment: ${method}</p>
+        <p>Paid: ${money(paid)}</p>
+        <p>Change: ${money(newOrder.change)}</p>
+    `;
+
+    document.getElementById("receipt").style.display = "flex";
+
+    cart = [];
+
+    document.getElementById("paid").value = "";
+    document.getElementById("discount").value = "0";
+
+    renderCart();
+    refreshAll();
+};
+
+// Kitchen buttons
+document.getElementById("kitchenList").addEventListener("click", event => {
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const orders = getOrders();
+
+    const order = orders.find(item =>
+        item.id === (button.dataset.ready || button.dataset.close)
+    );
+
+    if (!order) return;
+
+    order.status = button.dataset.ready ? "Ready" : "Closed";
+
+    saveOrders(orders);
+    refreshAll();
+});
+
+// Table buttons
+document.getElementById("tableGrid").addEventListener("click", event => {
+    const button = event.target.closest("[data-free]");
+
+    if (!button) return;
+
+    const orders = getOrders();
+
+    const order = orders.find(item =>
+        item.type === "Dine-in" &&
+        item.table === button.dataset.free &&
+        item.status !== "Closed"
+    );
+
+    if (order) {
+        order.status = "Closed";
+    }
+
+    saveOrders(orders);
+    refreshAll();
+});
+
+// Switch between staff screens
+document.querySelector(".tabs").addEventListener("click", event => {
+    const button = event.target.closest("[data-tab]");
+
+    if (!button) return;
+
+    document.querySelectorAll(".tabs button").forEach(tab => {
+        tab.classList.toggle("active", tab === button);
+    });
+
+    document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === button.dataset.tab);
+    });
+
+    refreshAll();
+});
+
+// Reset demo data
+document.getElementById("reset").onclick = () => {
+    if (confirm("Delete all presentation demo transactions?")) {
+        saveOrders([]);
+        refreshAll();
+    }
+};
+
+// Receipt close
+document.getElementById("closeReceipt").onclick = () => {
+    document.getElementById("receipt").style.display = "none";
+};
+
+// Initial display
+renderProducts();
+renderCart();
+refreshAll();
+</script>
+</body>
+</html>
