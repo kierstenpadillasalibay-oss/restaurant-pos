@@ -1276,6 +1276,7 @@ header p {
     <button onclick="showSection('menuEngineeringDashboard');">
     Menu Engineering
 </button>
+<button type="button" onclick="ownerLogout()">Log Out</button>
 </aside>
     <div class="app-content">
 <nav class="main-nav">
@@ -1994,6 +1995,7 @@ localStorage.setItem(
     JSON.stringify(savedSales)
 );
  updateSalesReport();
+    updateOwnerDashboard();
     
     let details = `
     <p><strong>Order No.:</strong> ${orderNumber}</p>
@@ -2086,7 +2088,7 @@ await window.saveReservationToFirebase({
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
   import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";    
+import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orderBy, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";    
   const firebaseConfig = {
     apiKey: "AIzaSyC1WWHN98XmVPbI0Xml9gOAvnVNQgkmzlA",
     authDomain: "la-maison-restaurant-99de2.firebaseapp.com",
@@ -2113,70 +2115,89 @@ window.saveReservationToFirebase = async function (reservation) {
     createdAt: serverTimestamp()
   });
 };
-    window.loadOwnerReservations = async function () {
+    window.updateReservationStatus = async function (reservationId, newStatus) {
+  const user = auth.currentUser;
+  if (!user || user.email !== "kierstenpadillasalibay@gmail.com" || user.emailVerified !== true) {
+    alert("Please log in using the verified owner account.");
+    return;
+  }
+  if (!["Pending", "Confirmed", "Cancelled", "Completed"].includes(newStatus)) {
+    alert("Invalid reservation status.");
+    return;
+  }
+  try {
+    await updateDoc(doc(db, "reservations", reservationId), {
+      status: newStatus,
+      updatedAt: serverTimestamp()
+    });
+    await window.loadOwnerReservations();
+  } catch (error) {
+    console.error("Reservation status update failed:", error);
+    alert("The status could not be saved. Please check that your Firestore Rules allow the verified owner to update reservations.");
+  }
+};
+
+window.loadOwnerReservations = async function () {
   const user = auth.currentUser;
   const list = document.getElementById("ownerReservationsList");
-
   if (!list) return;
-
-  if (
-    !user ||
-    user.email !== "kierstenpadillasalibay@gmail.com" ||
-    user.emailVerified !== true
-  ) {
+  if (!user || user.email !== "kierstenpadillasalibay@gmail.com" || user.emailVerified !== true) {
     list.textContent = "Please log in using the verified owner account.";
     return;
   }
-
   list.textContent = "Loading reservations...";
-
   try {
-    const reservationQuery = query(
-      collection(db, "reservations"),
-      orderBy("createdAt", "desc")
-    );
-
+    const reservationQuery = query(collection(db, "reservations"), orderBy("createdAt", "desc"));
     const snapshot = await getDocs(reservationQuery);
     list.replaceChildren();
-
     if (snapshot.empty) {
       list.textContent = "No reservations found yet.";
       return;
     }
-
     snapshot.forEach(function (docSnap) {
       const reservation = docSnap.data();
       const card = document.createElement("div");
       card.className = "dashboard-card";
-
-      const details = [
+      [
         ["Customer", reservation.name],
         ["Contact", reservation.phone],
         ["Date", reservation.date],
         ["Time", reservation.time],
         ["Guests", reservation.guests],
-        ["Status", reservation.status]
-      ];
-
-      details.forEach(function (item) {
+        ["Status", reservation.status || "Pending"]
+      ].forEach(function (item) {
         const paragraph = document.createElement("p");
         const label = document.createElement("strong");
-
         label.textContent = item[0] + ": ";
-        paragraph.appendChild(label);
-        paragraph.appendChild(
-          document.createTextNode(String(item[1] ?? ""))
-        );
-
+        paragraph.append(label, document.createTextNode(String(item[1] ?? "")));
         card.appendChild(paragraph);
       });
-
+      const controls = document.createElement("p");
+      const label = document.createElement("label");
+      label.textContent = "Update status: ";
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Reservation status");
+      ["Pending", "Confirmed", "Cancelled", "Completed"].forEach(function (status) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      });
+      select.value = ["Pending", "Confirmed", "Cancelled", "Completed"].includes(reservation.status) ? reservation.status : "Pending";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Save Status";
+      button.style.marginLeft = "8px";
+      button.addEventListener("click", function () {
+        window.updateReservationStatus(docSnap.id, select.value);
+      });
+      controls.append(label, select, button);
+      card.appendChild(controls);
       list.appendChild(card);
     });
   } catch (error) {
     console.error("Reservation loading failed:", error);
-    list.textContent =
-      "Unable to load reservations. Please check your owner login and Firebase rules.";
+    list.textContent = "Unable to load reservations. Please check your owner login and Firebase rules.";
   }
 };
     window.ownerLogin = async function (email, password) {
@@ -2868,6 +2889,10 @@ if (layout) layout.classList.remove('public-view');
             sectionId === 'menu-pos' ? 'block' : 'none';
 }
     
+if (sectionId === 'dashboard') {
+    updateOwnerDashboard();
+}
+
 if (sectionId === 'menuEngineeringDashboard') {
     initializeMenuEngineering();
     loadMenuEngineering();
@@ -3013,6 +3038,58 @@ function loadMenuEngineering() {
                 <strong>${item.name}:</strong> ${advice}
             </div>`;
         }).join("");
+    }
+}
+
+function updateOwnerDashboard() {
+    let sales = [];
+    try { sales = JSON.parse(localStorage.getItem("laMaisonSales") || "[]"); }
+    catch (error) { console.error("Unable to read sales:", error); }
+
+    const now = new Date();
+    const key = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+    const todaysSales = sales.filter(sale => {
+        if (!sale.date) return false;
+        const date = new Date(sale.date);
+        if (Number.isNaN(date.getTime())) return String(sale.date).slice(0,10) === key;
+        return [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-") === key;
+    });
+    const todayTotal = todaysSales.reduce((sum,sale) => sum + Number(sale.total || 0),0);
+    const allTotal = sales.reduce((sum,sale) => sum + Number(sale.total || 0),0);
+    const salesEl=document.getElementById("dashboardSales");
+    const ordersEl=document.getElementById("dashboardOrders");
+    const averageEl=document.getElementById("dashboardAverage");
+    const bestEl=document.getElementById("dashboardBestSellers");
+    const recentEl=document.getElementById("dashboardTransactions");
+    if(salesEl) salesEl.textContent="₱"+todayTotal.toFixed(2);
+    if(ordersEl) ordersEl.textContent=String(sales.length);
+    if(averageEl) averageEl.textContent="₱"+(sales.length?allTotal/sales.length:0).toFixed(2);
+
+    if(bestEl){
+        const totals={};
+        sales.forEach(sale=>(sale.items||[]).forEach(item=>{
+            const name=String(item.name||"Unnamed item");
+            totals[name]=(totals[name]||0)+Number(item.quantity||1);
+        }));
+        bestEl.replaceChildren();
+        const top=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);
+        if(!top.length) bestEl.textContent="No sales recorded yet.";
+        top.forEach(([name,quantity])=>{
+            const p=document.createElement("p");
+            p.textContent=name+" — "+quantity+" sold";
+            bestEl.appendChild(p);
+        });
+    }
+    if(recentEl){
+        recentEl.replaceChildren();
+        const recent=sales.slice().reverse().slice(0,5);
+        if(!recent.length) recentEl.textContent="No transactions recorded yet.";
+        recent.forEach(sale=>{
+            const p=document.createElement("p");
+            const date=sale.displayDate||(sale.date?new Date(sale.date).toLocaleString():"Date unavailable");
+            p.textContent=(sale.orderNumber||"Order")+" · "+date+" · ₱"+Number(sale.total||0).toFixed(2);
+            recentEl.appendChild(p);
+        });
     }
 }
 
