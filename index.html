@@ -2736,35 +2736,34 @@ if (q.includes("recommend") || q.includes("best food")) {
   if (q.includes("salmon salad")) {
     answer = "Our Salmon Salad costs ₱320.";
   } else if (q.includes("honey glazed salmon")) {
-    answer = "Our Honey Glazed Salmon costs ₱460.";
+    answer = "Our Honey Glazed Salmon costs ₱650.";
   } else if (q.includes("creamy tuscan salmon")) {
-    answer = "Our Creamy Tuscan Salmon costs ₱480.";
+    answer = "Our Creamy Tuscan Salmon costs ₱530.";
   } else if (q.includes("price") || q.includes("how much") || q.includes("cost")) {
     answer = "Our Grilled Salmon with Lemon Butter Sauce costs ₱480.";
   } else {
     answer = "Our Grilled Salmon with Lemon Butter Sauce is a delicious seafood option. It costs ₱480. Would you like to know more about it?";
   }
 } else if (q.includes("menu") || q.includes("food")) {
-  answer = "Welcome to La Maison! Our menu includes Bruschetta (₱180), Caesar Salad (₱220), Greek Salad (₱230), Fettuccine Alfredo (₱280), Grilled Tuna Steak (₱420), Grilled Salmon with Lemon Butter Sauce (₱480), Crème Brûlée (₱180), and Iced Lemon Tea (₱100). Which dish or category would you like to know more about?";
-} else if (/^(hi|hello|hey)\b/.test(q)) {
+answer = "Welcome to La Maison! Our menu includes Bruschetta (₱350), Caesar Salad (₱250), Salmon Salad (₱320), Greek Salad (₱230), Fettuccine Alfredo (₱380), Grilled Tuna Steak (₱720), Grilled Salmon with Lemon Butter Sauce (₱700), Honey Glazed Salmon (₱650), Creamy Tuscan Salmon (₱530), Crème Brûlée (₱220), Iced Lemon Tea (₱150), Chardonnay (₱320), and Sauvignon Blanc (₱280). Which dish or category would you like to know more about?";} else if (/^(hi|hello|hey)\b/.test(q)) {
     answer = "Hello! Welcome to La Maison Restaurant. How can I help you today?";
 } else if (q.includes("price") || q.includes("how much") || q.includes("cost")) {
   if (q.includes("bruschetta")) {
-    answer = "Our Bruschetta costs ₱180.";
+answer = "Our Bruschetta costs ₱350.";
   } else if (q.includes("caesar salad")) {
-    answer = "Our Caesar Salad costs ₱220.";
+    answer = "Our Caesar Salad costs ₱250.";
   } else if (q.includes("greek salad")) {
     answer = "Our Greek Salad costs ₱230.";
   } else if (q.includes("fettuccine alfredo")) {
-    answer = "Our Fettuccine Alfredo costs ₱280.";
+    answer = "Our Fettuccine Alfredo costs ₱380.";
   } else if (q.includes("grilled tuna") || q.includes("tuna steak")) {
-    answer = "Our Grilled Tuna Steak costs ₱420.";
+    answer = "Our Grilled Tuna Steak costs ₱720.";
   } else if (q.includes("grilled salmon") || q.includes("lemon butter salmon")) {
-    answer = "Our Grilled Salmon with Lemon Butter Sauce costs ₱480.";
+    answer = "Our Grilled Salmon with Lemon Butter Sauce costs ₱700.";
   } else if (q.includes("creme brulee") || q.includes("crème brûlée")) {
-    answer = "Our Crème Brûlée costs ₱180.";
+    answer = "Our Crème Brûlée costs ₱220.";
   } else if (q.includes("lemon tea")) {
-    answer = "Our Iced Lemon Tea costs ₱100.";
+    answer = "Our Iced Lemon Tea costs ₱150.";
   } else {
     answer = "Which dish would you like to know the price of? You can ask about Bruschetta, Caesar Salad, Greek Salad, Fettuccine Alfredo, Grilled Tuna Steak, Grilled Salmon, Crème Brûlée, or Iced Lemon Tea.";
   }
