@@ -1994,7 +1994,7 @@ localStorage.setItem(
     JSON.stringify(savedSales)
 );
  updateSalesReport();
-    
+updateOwnerDashboard();
     let details = `
     <p><strong>Order No.:</strong> ${orderNumber}</p>
     <p><strong>Date:</strong> ${date}</p>
@@ -2860,7 +2860,9 @@ if (layout) layout.classList.remove('public-view');
                 id === sectionId ? '' : 'none';
         }
     });
-
+if (sectionId === 'dashboard') {
+    updateOwnerDashboard();
+}
     if (sidebar) sidebar.style.display = 'block';
 
     if (orderPanel) {
@@ -3016,7 +3018,122 @@ function loadMenuEngineering() {
     }
 }
 
-function updateSalesReport() {
+
+function updateOwnerDashboard() {
+    let sales = [];
+
+    try {
+        sales = JSON.parse(
+            localStorage.getItem("laMaisonSales") || "[]"
+        );
+    } catch (error) {
+        console.error("Unable to read sales:", error);
+    }
+
+    const now = new Date();
+
+    const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const todaysSales = sales.filter(sale => {
+        if (!sale.date) return false;
+
+        const date = new Date(sale.date);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(sale.date).slice(0, 10) === today;
+        }
+
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-") === today;
+    });
+
+    const todayTotal = todaysSales.reduce(
+        (sum, sale) => sum + Number(sale.total || 0), 0
+    );
+
+    const allTotal = sales.reduce(
+        (sum, sale) => sum + Number(sale.total || 0), 0
+    );
+
+    const salesEl = document.getElementById("dashboardSales");
+    const ordersEl = document.getElementById("dashboardOrders");
+    const averageEl = document.getElementById("dashboardAverage");
+    const bestEl = document.getElementById("dashboardBestSellers");
+    const recentEl = document.getElementById("dashboardTransactions");
+
+    if (salesEl) salesEl.textContent = "₱" + todayTotal.toFixed(2);
+
+    if (ordersEl) ordersEl.textContent = sales.length;
+
+    if (averageEl) {
+        averageEl.textContent =
+            "₱" + (sales.length ? allTotal / sales.length : 0).toFixed(2);
+    }
+
+    if (bestEl) {
+        const totals = {};
+
+        sales.forEach(sale => {
+            (sale.items || []).forEach(item => {
+                const name = String(item.name || "Unnamed item");
+
+                totals[name] = (totals[name] || 0) +
+                    Number(item.quantity || 1);
+            });
+        });
+
+        bestEl.replaceChildren();
+
+        const topItems = Object.entries(totals)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5);
+
+        if (!topItems.length) {
+            bestEl.textContent = "No sales recorded yet.";
+        }
+
+        topItems.forEach(([name, quantity]) => {
+            const p = document.createElement("p");
+            p.textContent = name + " — " + quantity + " sold";
+            bestEl.appendChild(p);
+        });
+    }
+
+    if (recentEl) {
+        recentEl.replaceChildren();
+
+        const recent = sales.slice().reverse().slice(0, 5);
+
+        if (!recent.length) {
+            recentEl.textContent = "No transactions recorded yet.";
+        }
+
+        recent.forEach(sale => {
+            const p = document.createElement("p");
+
+            const date = sale.displayDate ||
+                (sale.date
+                    ? new Date(sale.date).toLocaleString()
+                    : "Date unavailable");
+
+            p.textContent =
+                (sale.orderNumber || "Order") +
+                " · " + date +
+                " · ₱" + Number(sale.total || 0).toFixed(2);
+
+            recentEl.appendChild(p);
+        });
+    }
+}
+
+    function updateSalesReport() {
     const sales = JSON.parse(
         localStorage.getItem("laMaisonSales") || "[]"
     );
