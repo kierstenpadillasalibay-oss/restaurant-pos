@@ -1284,36 +1284,84 @@ header p {
     <a href="#menu-pos">Menu / POS</a>
 <a href="#" onclick="showSection('ownerLoginSection'); return false;">Owner Login</a>
 </nav>
-        <section id="dashboard" class="dashboard-section">
-    <h2>Dashboard</h2>
-    <p>Welcome to La Maison Restaurant Management.</p>
 
-    <div class="dashboard-cards">
-        <div class="dashboard-card">
-            <h3>Today's Sales</h3>
-            <p id="dashboardSales">₱0.00</p>
-        </div>
+<section id="dashboard" class="dashboard-section"
+    style="padding:30px;background:#f7f4ee;color:#30271f;border-radius:18px;">
 
-        <div class="dashboard-card">
-            <h3>Total Orders</h3>
-            <p id="dashboardOrders">0</p>
-        </div>
-
-        <div class="dashboard-card">
-            <h3>Average Order Value</h3>
-            <p id="dashboardAverage">₱0.00</p>
-        </div>
+    <!-- HEADER -->
+    <div style="margin-bottom:28px;">
+        <p style="font-size:12px;color:#a48656;font-weight:bold;letter-spacing:2px;margin-bottom:8px;">
+            LA MAISON RESTAURANT
+        </p>
+        <h2 style="font-family:Georgia,serif;font-size:30px;margin:0 0 8px;">
+            Owner Dashboard
+        </h2>
+        <p style="color:#897c6c;margin:0;">
+            Welcome back. Here's your restaurant performance overview.
+        </p>
     </div>
 
-    <h3>Best-selling Menu Items</h3>
-    <div id="dashboardBestSellers">
-        No sales recorded yet.
+    <!-- KPI CARDS -->
+    <div class="dashboard-cards"
+        style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:30px;">
+
+        <div class="dashboard-card"
+            style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:14px;">
+            <p style="font-size:13px;color:#897c6c;margin:0 0 12px;">Today's Sales</p>
+            <h2 id="dashboardSales" style="font-size:28px;margin:0;color:#30271f;">₱0.00</h2>
+            <p style="font-size:12px;color:#a48656;margin:10px 0 0;">Daily revenue</p>
+        </div>
+
+        <div class="dashboard-card"
+            style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:14px;">
+            <p style="font-size:13px;color:#897c6c;margin:0 0 12px;">Total Orders</p>
+            <h2 id="dashboardOrders" style="font-size:28px;margin:0;color:#30271f;">0</h2>
+            <p style="font-size:12px;color:#a48656;margin:10px 0 0;">Recorded transactions</p>
+        </div>
+
+        <div class="dashboard-card"
+            style="background:#30271f;padding:24px;border:1px solid #30271f;border-radius:14px;color:#fff;">
+            <p style="font-size:13px;color:#d6c6a9;margin:0 0 12px;">Average Order Value</p>
+            <h2 id="dashboardAverage" style="font-size:28px;margin:0;color:#e1c28c;">₱0.00</h2>
+            <p style="font-size:12px;color:#d6c6a9;margin:10px 0 0;">Average per transaction</p>
+        </div>
+
     </div>
 
-    <h3>Recent Transactions</h3>
-    <div id="dashboardTransactions">
-        No transactions recorded yet.
+    <!-- BEST SELLERS -->
+    <div style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:16px;margin-bottom:24px;">
+
+        <h3 style="font-family:Georgia,serif;margin:0 0 8px;">
+            Best-selling Menu Items
+        </h3>
+
+        <p style="font-size:13px;color:#897c6c;margin:0 0 18px;">
+            Your top-performing dishes based on recorded sales.
+        </p>
+
+        <div id="dashboardBestSellers">
+            No sales recorded yet.
+        </div>
+
     </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:16px;margin-bottom:10px;">
+
+        <h3 style="font-family:Georgia,serif;margin:0 0 8px;">
+            Recent Transactions
+        </h3>
+
+        <p style="font-size:13px;color:#897c6c;margin:0 0 18px;">
+            Review your latest restaurant orders.
+        </p>
+
+        <div id="dashboardTransactions">
+            No transactions recorded yet.
+        </div>
+
+    </div>
+
 </section>
 
 <section id="ownerFeedbackDashboard" class="dashboard-section" style="display:none;padding:28px;background:#f7f4ee;border-radius:16px;color:#30271f;">
