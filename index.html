@@ -1408,73 +1408,185 @@ header p {
         Refresh Reservations
     </button>
 </section>
-       <!-- LA MAISON MENU ENGINEERING DASHBOARD -->
-<section id="menuEngineeringDashboard" class="dashboard-section" style="display: none;">
 
-    <h2>Menu Engineering</h2>
-    <p>Analyze menu profitability, popularity, and performance.</p>
+<!-- LA MAISON MENU ENGINEERING DASHBOARD -->
+<section id="menuEngineeringDashboard" class="dashboard-section" style="
+    display:none;
+    padding:30px;
+    background:#f7f4ee;
+    color:#30271f;
+    border-radius:18px;
+">
 
-    <div class="dashboard-cards">
+    <div style="margin-bottom:28px;">
+        <p style="color:#a48656;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:8px;">
+            RESTAURANT PERFORMANCE
+        </p>
+        <h2 style="font-family:Georgia,serif;font-size:30px;margin:0 0 8px;">
+            Menu Engineering
+        </h2>
+        <p style="color:#817567;margin:0;">
+            Analyze menu profitability, popularity, and performance.
+        </p>
+    </div>
 
-        <div class="dashboard-card">
-            <h3>Total Menu Items</h3>
-            <p id="meTotalItems">0</p>
+    <!-- PERFORMANCE OVERVIEW -->
+    <h3 style="font-family:Georgia,serif;margin-bottom:16px;">
+        Performance Overview
+    </h3>
+
+    <div class="dashboard-cards" style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+        gap:16px;
+        margin-bottom:30px;
+    ">
+
+        <div class="dashboard-card" style="background:#fff;padding:22px;border:1px solid #e8dfd2;border-radius:14px;">
+            <p style="color:#897c6c;font-size:13px;margin:0 0 10px;">Total Menu Items</p>
+            <h2 id="meTotalItems" style="font-size:28px;margin:0;color:#30271f;">0</h2>
         </div>
 
-        <div class="dashboard-card">
-            <h3>Total Units Sold</h3>
-            <p id="meTotalUnits">0</p>
+        <div class="dashboard-card" style="background:#fff;padding:22px;border:1px solid #e8dfd2;border-radius:14px;">
+            <p style="color:#897c6c;font-size:13px;margin:0 0 10px;">Total Units Sold</p>
+            <h2 id="meTotalUnits" style="font-size:28px;margin:0;color:#30271f;">0</h2>
         </div>
 
-        <div class="dashboard-card">
-            <h3>Average Profit Margin</h3>
-            <p id="meAverageMargin">—</p>
+        <div class="dashboard-card" style="background:#fff;padding:22px;border:1px solid #e8dfd2;border-radius:14px;">
+            <p style="color:#897c6c;font-size:13px;margin:0 0 10px;">Average Profit Margin</p>
+            <h2 id="meAverageMargin" style="font-size:25px;margin:0;color:#a48656;">—</h2>
         </div>
 
-        <div class="dashboard-card">
-            <h3>Estimated Gross Profit</h3>
-            <p id="meEstimatedProfit">₱0.00</p>
+        <div class="dashboard-card" style="background:#30271f;padding:22px;border:1px solid #30271f;border-radius:14px;color:#fff;">
+            <p style="color:#d6c6a9;font-size:13px;margin:0 0 10px;">Estimated Gross Profit</p>
+            <h2 id="meEstimatedProfit" style="font-size:25px;margin:0;color:#e1c28c;">₱0.00</h2>
         </div>
 
     </div>
 
-    <h3>Food Cost Calculator</h3>
-    <div class="dashboard-card">
+    <!-- FOOD COST CALCULATOR -->
+    <div style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:16px;margin-bottom:24px;">
 
-        <label for="meMenuItem">Select Menu Item</label>
-        <select id="meMenuItem">
-            <option value="">Select a menu item</option>
-        </select>
+        <h3 style="font-family:Georgia,serif;margin:0 0 6px;">
+            Food Cost Calculator
+        </h3>
 
-        <label for="meIngredientCost">Ingredient Cost per Serving (₱)</label>
-        <input id="meIngredientCost" type="number" min="0" step="0.01"
-            placeholder="Enter ingredient cost">
+        <p style="color:#897c6c;font-size:13px;margin:0 0 20px;">
+            Record ingredient cost per serving to calculate menu profitability.
+        </p>
 
-        <button type="button" onclick="saveMenuIngredientCost()">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+
+            <div>
+                <label for="meMenuItem" style="display:block;font-size:13px;font-weight:bold;margin-bottom:8px;">
+                    Select Menu Item
+                </label>
+                <select id="meMenuItem" style="width:100%;padding:12px;border:1px solid #ddd2c2;border-radius:9px;background:#fff;color:#30271f;">
+                    <option value="">Select a menu item</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="meIngredientCost" style="display:block;font-size:13px;font-weight:bold;margin-bottom:8px;">
+                    Ingredient Cost per Serving (₱)
+                </label>
+                <input id="meIngredientCost" type="number" min="0" step="0.01"
+                    placeholder="Enter ingredient cost"
+                    style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd2c2;border-radius:9px;">
+            </div>
+
+        </div>
+
+        <button type="button" onclick="saveMenuIngredientCost()"
+            style="margin-top:18px;background:#30271f;color:#fff;border:0;padding:12px 22px;border-radius:9px;cursor:pointer;font-weight:bold;">
             Save Ingredient Cost
         </button>
 
-        <p id="meCostMessage" role="status"></p>
+        <p id="meCostMessage" role="status" style="font-size:13px;margin-top:12px;color:#6c7858;"></p>
+
     </div>
 
-    <h3>Sales Popularity Ranking</h3>
-    <div id="meSalesRanking" class="dashboard-card">
-        Sales ranking will appear here.
+    <!-- SALES RANKING -->
+    <div style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:16px;margin-bottom:24px;">
+
+        <h3 style="font-family:Georgia,serif;margin:0 0 6px;">
+            Sales Popularity Ranking
+        </h3>
+
+        <p style="font-size:13px;color:#897c6c;margin:0 0 18px;">
+            Menu items ranked according to recorded units sold.
+        </p>
+
+        <div id="meSalesRanking" class="dashboard-card" style="background:transparent;padding:0;border:0;">
+            Sales ranking will appear here.
+        </div>
+
     </div>
 
-    <h3>Menu Engineering Matrix</h3>
-    <div id="meEngineeringMatrix" class="dashboard-card">
-        Menu performance matrix will appear here.
+    <!-- ENGINEERING MATRIX -->
+    <div style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:16px;margin-bottom:24px;">
+
+        <h3 style="font-family:Georgia,serif;margin:0 0 6px;">
+            Menu Engineering Matrix
+        </h3>
+
+        <p style="font-size:13px;color:#897c6c;margin:0 0 18px;">
+            Understand each item's popularity and profit performance.
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px;">
+
+            <div style="background:#edf4e9;padding:12px;border-radius:10px;">
+                <strong style="color:#476b3e;">★ Star</strong>
+                <p style="font-size:12px;margin:5px 0 0;">Popular and profitable</p>
+            </div>
+
+            <div style="background:#f8f0df;padding:12px;border-radius:10px;">
+                <strong style="color:#9a7132;">● Plowhorse</strong>
+                <p style="font-size:12px;margin:5px 0 0;">Popular, lower margin</p>
+            </div>
+
+            <div style="background:#eaf0f7;padding:12px;border-radius:10px;">
+                <strong style="color:#496d94;">◆ Puzzle</strong>
+                <p style="font-size:12px;margin:5px 0 0;">Profitable, less popular</p>
+            </div>
+
+            <div style="background:#f5eaea;padding:12px;border-radius:10px;">
+                <strong style="color:#985c5c;">■ Dog</strong>
+                <p style="font-size:12px;margin:5px 0 0;">Less popular and profitable</p>
+            </div>
+
+        </div>
+
+        <div id="meEngineeringMatrix" class="dashboard-card" style="background:transparent;padding:0;border:0;">
+            Menu performance matrix will appear here.
+        </div>
+
     </div>
 
-    <h3>Menu Recommendations</h3>
-    <div id="meRecommendations" class="dashboard-card">
-        Recommendations will appear here.
+    <!-- RECOMMENDATIONS -->
+    <div style="background:#fff;padding:24px;border:1px solid #e8dfd2;border-radius:16px;margin-bottom:24px;">
+
+        <h3 style="font-family:Georgia,serif;margin:0 0 6px;">
+            Menu Recommendations
+        </h3>
+
+        <p style="font-size:13px;color:#897c6c;margin:0 0 18px;">
+            Suggested actions to improve menu performance and profitability.
+        </p>
+
+        <div id="meRecommendations" class="dashboard-card" style="background:transparent;padding:0;border:0;">
+            Recommendations will appear here.
+        </div>
+
     </div>
 
-    <button type="button" onclick="loadMenuEngineering()">
-        Refresh Menu Analysis
-    </button>
+    <div style="text-align:right;">
+        <button type="button" onclick="loadMenuEngineering()"
+            style="background:#a48656;color:#fff;border:0;padding:13px 24px;border-radius:9px;font-weight:bold;cursor:pointer;">
+            ↻ Refresh Menu Analysis
+        </button>
+    </div>
 
 </section>
 <!-- END MENU ENGINEERING DASHBOARD --> 
