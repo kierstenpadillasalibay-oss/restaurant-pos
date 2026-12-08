@@ -1315,42 +1315,86 @@ header p {
         No transactions recorded yet.
     </div>
 </section>
-        <section id="ownerFeedbackDashboard" class="dashboard-section" style="display: none;">
-    <h2>Customer Feedback</h2>
-    <p>Review customer ratings and comments from La Maison Restaurant.</p>
 
-    <div class="dashboard-cards">
-        <div class="dashboard-card">
-            <h3>Total Feedback</h3>
-            <p id="feedbackTotal">0</p>
+<section id="ownerFeedbackDashboard" class="dashboard-section" style="display:none;padding:28px;background:#f7f4ee;border-radius:16px;color:#30271f;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:28px;">
+        <div>
+            <p style="font-size:12px;letter-spacing:2px;color:#a48656;font-weight:bold;margin:0 0 8px;">LA MAISON MANAGEMENT</p>
+            <h2 style="font-family:Georgia,serif;font-size:29px;margin:0;">Customer Insights</h2>
+            <p style="color:#81786d;margin:8px 0 0;">Guest satisfaction and feedback analytics</p>
         </div>
 
-        <div class="dashboard-card">
-            <h3>Average Rating</h3>
-            <p id="feedbackAverage">0.0 / 5</p>
-        </div>
-    </div>
-<div class="feedback-filters">
-    <button type="button" onclick="filterOwnerFeedback('all')">
-        All Reviews
-    </button>
-    <button type="button" onclick="filterOwnerFeedback('good')">
-        Good Reviews
-    </button>
-    <button type="button" onclick="filterOwnerFeedback('neutral')">
-        Neutral Reviews
-    </button>
-    <button type="button" onclick="filterOwnerFeedback('bad')">
-        Bad Reviews
-    </button>
-</div>
-    <div id="ownerFeedbackList">
-        <p>No customer feedback loaded yet.</p>
+        <button type="button" onclick="loadOwnerFeedback()" style="background:#30271f;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer;">
+            ↻ Refresh Feedback
+        </button>
     </div>
 
-    <button type="button" onclick="loadOwnerFeedback()">
-        Refresh Feedback
-    </button>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:24px;">
+
+        <div style="background:#30271f;color:white;padding:23px;border-radius:12px;">
+            <p style="font-size:12px;color:#d8c5a5;margin:0 0 12px;">TOTAL FEEDBACK</p>
+            <h3 id="feedbackTotal" style="font-family:Georgia,serif;font-size:30px;margin:0;">0</h3>
+            <p style="font-size:11px;color:#d8c5a5;margin:10px 0 0;">Customer responses</p>
+        </div>
+
+        <div style="background:white;border:1px solid #e8dfd2;padding:23px;border-radius:12px;">
+            <p style="font-size:12px;color:#8a7962;margin:0 0 12px;">AVERAGE RATING</p>
+            <h3 id="feedbackAverage" style="font-family:Georgia,serif;font-size:30px;margin:0;">0.0 / 5</h3>
+            <p style="font-size:11px;color:#9b9185;margin:10px 0 0;">Overall guest satisfaction</p>
+        </div>
+
+        <div style="background:white;border:1px solid #e8dfd2;padding:23px;border-radius:12px;">
+            <p style="font-size:12px;color:#39865c;margin:0 0 12px;">GOOD REVIEWS</p>
+            <h3 id="feedbackGoodCount" style="font-family:Georgia,serif;font-size:30px;margin:0;">0</h3>
+            <p style="font-size:11px;color:#9b9185;margin:10px 0 0;">4–5 star ratings</p>
+        </div>
+
+        <div style="background:white;border:1px solid #e8dfd2;padding:23px;border-radius:12px;">
+            <p style="font-size:12px;color:#bd6258;margin:0 0 12px;">BAD REVIEWS</p>
+            <h3 id="feedbackBadCount" style="font-family:Georgia,serif;font-size:30px;margin:0;">0</h3>
+            <p style="font-size:11px;color:#9b9185;margin:10px 0 0;">1–2 star ratings</p>
+        </div>
+
+    </div>
+
+    <div style="background:white;border:1px solid #e8dfd2;border-radius:14px;padding:24px;margin-bottom:24px;">
+
+        <h3 style="font-family:Georgia,serif;font-size:21px;margin:0;">Guest Satisfaction Analytics</h3>
+        <p style="font-size:12px;color:#95897a;margin:7px 0 20px;">Distribution of positive, neutral, and negative feedback</p>
+
+        <div id="feedbackChart" style="width:100%;min-height:240px;display:flex;align-items:center;justify-content:center;color:#948879;font-size:13px;">
+            Feedback analytics will appear here.
+        </div>
+
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:15px;font-size:12px;">
+            <span style="color:#39865c;">● Good Reviews</span>
+            <span style="color:#d4a348;">● Neutral Reviews</span>
+            <span style="color:#bd6258;">● Bad Reviews</span>
+        </div>
+
+    </div>
+
+    <div style="background:white;border:1px solid #e8dfd2;border-radius:14px;padding:24px;">
+
+        <div style="margin-bottom:20px;">
+            <h3 style="font-family:Georgia,serif;font-size:21px;margin:0;">Customer Reviews</h3>
+            <p style="font-size:12px;color:#95897a;margin:7px 0 0;">Read and manage guest experiences</p>
+        </div>
+
+        <div class="feedback-filters" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;">
+            <button type="button" onclick="filterOwnerFeedback('all')">All Reviews</button>
+            <button type="button" onclick="filterOwnerFeedback('good')">Good Reviews</button>
+            <button type="button" onclick="filterOwnerFeedback('neutral')">Neutral Reviews</button>
+            <button type="button" onclick="filterOwnerFeedback('bad')">Bad Reviews</button>
+        </div>
+
+        <div id="ownerFeedbackList">
+            <p>No customer feedback loaded yet.</p>
+        </div>
+
+    </div>
+
 </section>
         <section id="ownerReservationsDashboard" class="dashboard-section" style="display: none;">
     <h2>Customer Reservations</h2>
@@ -2281,11 +2325,15 @@ window.saveSaleToFirebase = async function (sale) {
 };
     let currentFeedbackFilter = "all";
     
+
 window.loadOwnerFeedback = async function () {
     const user = auth.currentUser;
     const feedbackList = document.getElementById("ownerFeedbackList");
     const totalDisplay = document.getElementById("feedbackTotal");
     const averageDisplay = document.getElementById("feedbackAverage");
+    const goodDisplay = document.getElementById("feedbackGoodCount");
+    const badDisplay = document.getElementById("feedbackBadCount");
+    const chart = document.getElementById("feedbackChart");
 
     if (!user || user.email !== "kierstenpadillasalibay@gmail.com" ||
         !user.emailVerified) {
@@ -2303,20 +2351,39 @@ window.loadOwnerFeedback = async function () {
         );
 
         const snapshot = await getDocs(feedbackQuery);
+
         feedbackList.replaceChildren();
 
         let totalRating = 0;
+        let goodCount = 0;
+        let neutralCount = 0;
+        let badCount = 0;
+
         totalDisplay.textContent = snapshot.size;
 
         if (snapshot.empty) {
-            feedbackList.textContent = "No customer feedback yet.";
             averageDisplay.textContent = "0.0 / 5";
+            goodDisplay.textContent = "0";
+            badDisplay.textContent = "0";
+
+            chart.textContent = "No feedback data available yet.";
+            feedbackList.textContent = "No customer feedback yet.";
             return;
         }
 
         snapshot.forEach((feedbackDoc) => {
             const item = feedbackDoc.data();
-            totalRating += item.rating;
+            const ratingValue = Number(item.rating) || 0;
+
+            totalRating += ratingValue;
+
+            if (ratingValue >= 4 && ratingValue <= 5) {
+                goodCount++;
+            } else if (ratingValue === 3) {
+                neutralCount++;
+            } else if (ratingValue >= 1 && ratingValue <= 2) {
+                badCount++;
+            }
 
             const card = document.createElement("div");
             card.className = "dashboard-card";
@@ -2325,23 +2392,61 @@ window.loadOwnerFeedback = async function () {
             customer.textContent = item.name || "Anonymous";
 
             const rating = document.createElement("p");
-            rating.textContent = "Rating: " + item.rating + " / 5";
+            rating.textContent = "Rating: " + ratingValue + " / 5";
 
             const comment = document.createElement("p");
-            comment.textContent = item.comment || "";
+            comment.textContent = item.comment || "No written comment.";
 
             const date = document.createElement("p");
-            date.textContent = item.createdAt
+            date.textContent = item.createdAt &&
+                typeof item.createdAt.toDate === "function"
                 ? item.createdAt.toDate().toLocaleString()
                 : "Date unavailable";
 
             card.append(customer, rating, comment, date);
             feedbackList.appendChild(card);
         });
-window.filterOwnerFeedback(currentFeedbackFilter);
-        
+
         averageDisplay.textContent =
             (totalRating / snapshot.size).toFixed(1) + " / 5";
+
+        goodDisplay.textContent = goodCount;
+        badDisplay.textContent = badCount;
+
+        const maxCount = Math.max(
+            goodCount,
+            neutralCount,
+            badCount,
+            1
+        );
+
+        const chartData = [
+            { label: "Good Reviews", count: goodCount, color: "#39865c" },
+            { label: "Neutral Reviews", count: neutralCount, color: "#d4a348" },
+            { label: "Bad Reviews", count: badCount, color: "#bd6258" }
+        ];
+
+        chart.innerHTML = chartData.map(item => {
+            const percentage = (item.count / maxCount) * 100;
+
+            return `
+                <div style="width:100%;margin-bottom:20px;">
+                    <div style="display:flex;justify-content:space-between;
+                        margin-bottom:8px;font-size:13px;color:#30271f;">
+                        <strong>${item.label}</strong>
+                        <strong>${item.count}</strong>
+                    </div>
+                    <div style="width:100%;height:13px;background:#eee9e0;
+                        border-radius:20px;overflow:hidden;">
+                        <div style="width:${percentage}%;height:100%;
+                            background:${item.color};border-radius:20px;">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        window.filterOwnerFeedback(currentFeedbackFilter);
 
     } catch (error) {
         console.error("Feedback loading failed:", error);
@@ -2349,15 +2454,18 @@ window.filterOwnerFeedback(currentFeedbackFilter);
             "Unable to load feedback. Please check your login and Firebase rules.";
     }
 };
+
 window.filterOwnerFeedback = function (filter) {
     currentFeedbackFilter = filter;
-    
+
     const cards = document.querySelectorAll(
         "#ownerFeedbackList .dashboard-card"
     );
 
     cards.forEach((card) => {
-        const ratingText = card.querySelector("p:nth-of-type(1)")?.textContent || "";
+        const ratingText =
+            card.querySelector("p:nth-of-type(1)")?.textContent || "";
+
         const match = ratingText.match(/Rating:\s*(\d+)/);
         const rating = match ? Number(match[1]) : 0;
 
@@ -2374,6 +2482,7 @@ window.filterOwnerFeedback = function (filter) {
         card.style.display = show ? "" : "none";
     });
 };
+
   console.log("La Maison Restaurant Firebase initialized!");
     </script>
         <section id="ownerLoginSection" style="margin:30px;padding:20px;background:#fffdf8;border:1px solid #e4d5bf;border-radius:12px;color:#30271f;">
@@ -2395,27 +2504,69 @@ window.filterOwnerFeedback = function (filter) {
     <p id="ownerLoginMessage" role="status"></p>
   </form>
 </section>
-<section id="salesReport" style="margin:30px;padding:24px;background:#fffdf8;border:1px solid #e4d5bf;border-top:4px solid #c5a46d;border-radius:12px;color:#30271f;">
-    <h2 style="font-family:Georgia,serif;">La Maison — Sales Report</h2>
-  <p>Completed sales recorded on this browser</p>
 
-  <div style="display:flex;flex-wrap:wrap;gap:15px;">
-    <div style="flex:1;min-width:160px;padding:18px;background:#f5f0e8;border-radius:8px;">
-      <p>Total Sales</p>
-      <h3 id="reportTotalSales">₱0.00</h3>
-    </div>
-    <div style="flex:1;min-width:160px;padding:18px;background:#f5f0e8;border-radius:8px;">
-      <p>Completed Orders</p>
-      <h3 id="reportTotalOrders">0</h3>
-    </div>
-    <div style="flex:1;min-width:160px;padding:18px;background:#f5f0e8;border-radius:8px;">
-      <p>Average Order Value</p>
-      <h3 id="reportAverageOrder">₱0.00</h3>
-    </div>
-  </div>
+<section id="salesReport" style="margin:30px;padding:28px;background:#f7f4ee;border:1px solid #e5dccd;border-radius:16px;color:#30271f;">
 
- <h3>Daily Sales</h3>
-  <div id="dailySalesList">Sales report will appear here.</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:25px;">
+        <div>
+            <p style="color:#a48656;font-size:12px;letter-spacing:2px;font-weight:bold;margin:0 0 8px;">LA MAISON MANAGEMENT</p>
+            <h2 style="font-family:Georgia,serif;font-size:28px;margin:0;">Sales Performance</h2>
+            <p style="color:#81786d;margin:8px 0 0;">Monitor your restaurant's revenue and sales trends.</p>
+        </div>
+        <div style="background:#30271f;color:#fff;padding:11px 18px;border-radius:8px;font-size:13px;">
+            Sales Overview
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:25px;">
+
+        <div style="background:#30271f;color:white;padding:22px;border-radius:12px;">
+            <p style="font-size:12px;color:#d8c5a5;margin:0 0 12px;">TOTAL REVENUE</p>
+            <h3 id="reportTotalSales" style="font-size:27px;margin:0;font-family:Georgia,serif;">₱0.00</h3>
+            <p style="font-size:11px;color:#d8c5a5;margin:10px 0 0;">All recorded sales</p>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e8dfd2;padding:22px;border-radius:12px;">
+            <p style="font-size:12px;color:#8a7962;margin:0 0 12px;">COMPLETED ORDERS</p>
+            <h3 id="reportTotalOrders" style="font-size:27px;margin:0;font-family:Georgia,serif;">0</h3>
+            <p style="font-size:11px;color:#9b9185;margin:10px 0 0;">Total transactions</p>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e8dfd2;padding:22px;border-radius:12px;">
+            <p style="font-size:12px;color:#8a7962;margin:0 0 12px;">AVERAGE ORDER VALUE</p>
+            <h3 id="reportAverageOrder" style="font-size:27px;margin:0;font-family:Georgia,serif;">₱0.00</h3>
+            <p style="font-size:11px;color:#9b9185;margin:10px 0 0;">Average revenue per order</p>
+        </div>
+
+    </div>
+
+    <div style="background:#fff;border:1px solid #e8dfd2;border-radius:14px;padding:22px;margin-bottom:22px;">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+            <div>
+                <h3 style="font-family:Georgia,serif;font-size:20px;margin:0;">Sales Trend</h3>
+                <p style="font-size:12px;color:#95897a;margin:6px 0 0;">Daily revenue performance</p>
+            </div>
+            <span style="font-size:12px;color:#a48656;">REVENUE · PHP</span>
+        </div>
+
+        <div id="salesChart" style="width:100%;min-height:280px;display:flex;align-items:center;justify-content:center;color:#948879;font-size:13px;">
+            Sales chart will appear here once sales are recorded.
+        </div>
+
+    </div>
+
+    <div style="background:#fff;border:1px solid #e8dfd2;border-radius:14px;padding:22px;">
+
+        <h3 style="font-family:Georgia,serif;font-size:20px;margin:0;">Daily Sales Breakdown</h3>
+        <p style="font-size:12px;color:#95897a;margin:6px 0 18px;">Revenue generated for each recorded date</p>
+
+        <div id="dailySalesList">
+            No completed sales recorded yet.
+        </div>
+
+    </div>
+
 </section>
     </div>
 </div>
@@ -3133,54 +3284,162 @@ function updateOwnerDashboard() {
     }
 }
 
-    function updateSalesReport() {
-    const sales = JSON.parse(
-        localStorage.getItem("laMaisonSales") || "[]"
-    );
+
+function updateSalesReport() {
+    let sales = [];
+
+    try {
+        sales = JSON.parse(
+            localStorage.getItem("laMaisonSales") || "[]"
+        );
+    } catch (error) {
+        console.error("Unable to read sales records:", error);
+    }
 
     const totalSales = sales.reduce(
-        (sum, sale) => sum + Number(sale.total || 0),
-        0
+        (sum, sale) => sum + Number(sale.total || 0), 0
     );
 
     const totalElement = document.getElementById("reportTotalSales");
     const ordersElement = document.getElementById("reportTotalOrders");
     const averageElement = document.getElementById("reportAverageOrder");
     const dailyList = document.getElementById("dailySalesList");
+    const chart = document.getElementById("salesChart");
 
-    if (!totalElement || !ordersElement || !averageElement || !dailyList) {
-        return;
+    if (totalElement) {
+        totalElement.textContent = "₱" + totalSales.toFixed(2);
     }
 
-    totalElement.textContent = "₱" + totalSales.toFixed(2);
-    ordersElement.textContent = sales.length;
-    averageElement.textContent =
-        "₱" + (sales.length ? totalSales / sales.length : 0).toFixed(2);
+    if (ordersElement) {
+        ordersElement.textContent = sales.length;
+    }
+
+    if (averageElement) {
+        averageElement.textContent =
+            "₱" + (sales.length ? totalSales / sales.length : 0).toFixed(2);
+    }
 
     const dailySales = {};
 
     sales.forEach(sale => {
-        const day = sale.date
-            ? sale.date.slice(0, 10)
-            : "Unknown date";
+        if (!sale.date) return;
+
+        const day = String(sale.date).slice(0, 10);
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
 
         dailySales[day] = (dailySales[day] || 0) +
             Number(sale.total || 0);
     });
 
-    if (Object.keys(dailySales).length === 0) {
-        dailyList.textContent = "No completed sales recorded yet.";
-        return;
+    const days = Object.keys(dailySales).sort().slice(-7);
+
+    if (dailyList) {
+        if (!days.length) {
+            dailyList.textContent = "No completed sales recorded yet.";
+        } else {
+            dailyList.replaceChildren();
+
+            days.slice().reverse().forEach(day => {
+                const row = document.createElement("div");
+
+                row.style.cssText =
+                    "display:flex;justify-content:space-between;gap:12px;" +
+                    "padding:13px 4px;border-bottom:1px solid #eee7dc;";
+
+                const dateLabel = document.createElement("span");
+                dateLabel.textContent = day;
+
+                const amount = document.createElement("strong");
+                amount.textContent =
+                    "₱" + dailySales[day].toFixed(2);
+
+                row.append(dateLabel, amount);
+                dailyList.appendChild(row);
+            });
+        }
     }
 
-    dailyList.innerHTML = Object.keys(dailySales)
-        .sort()
-        .reverse()
-        .map(day => `
-            <div style="padding:10px 0;border-bottom:1px solid #e4d5bf;">
-                ${day}: <strong>₱${dailySales[day].toFixed(2)}</strong>
-            </div>
+    if (chart) {
+        if (!days.length) {
+            chart.textContent =
+                "No sales data available. Complete an order to see your sales trend.";
+            return;
+        }
+
+        const values = days.map(day => dailySales[day]);
+        const maxValue = Math.max(...values, 1);
+        const width = 700;
+        const height = 280;
+        const left = 65;
+        const right = 25;
+        const top = 25;
+        const bottom = 45;
+        const plotWidth = width - left - right;
+        const plotHeight = height - top - bottom;
+
+        const points = values.map((value, index) => {
+            const x = left + (
+                days.length === 1
+                    ? plotWidth / 2
+                    : index * plotWidth / (days.length - 1)
+            );
+
+            const y = top + plotHeight -
+                (value / maxValue) * plotHeight;
+
+            return { x, y, value };
+        });
+
+        const linePoints = points
+            .map(point => `${point.x},${point.y}`)
+            .join(" ");
+
+        const grid = [0, 0.25, 0.5, 0.75, 1].map(level => {
+            const y = top + plotHeight - level * plotHeight;
+            const amount = maxValue * level;
+
+            return `
+                <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"
+                    stroke="#eee7dc" stroke-width="1"/>
+                <text x="${left - 10}" y="${y + 4}"
+                    text-anchor="end" fill="#938879" font-size="10">
+                    ₱${Math.round(amount).toLocaleString("en-PH")}
+                </text>
+            `;
+        }).join("");
+
+        const labels = points.map((point, index) => `
+            <text x="${point.x}" y="${height - 15}"
+                text-anchor="middle" fill="#938879" font-size="10">
+                ${days[index].slice(5)}
+            </text>
         `).join("");
+
+        const dots = points.map(point => `
+            <circle cx="${point.x}" cy="${point.y}" r="5"
+                fill="#c5a46d" stroke="#fff" stroke-width="2">
+                <title>₱${point.value.toFixed(2)}</title>
+            </circle>
+        `).join("");
+
+        chart.innerHTML = `
+            <svg viewBox="0 0 ${width} ${height}"
+                role="img"
+                aria-label="Daily sales line chart"
+                style="width:100%;height:auto;display:block;overflow:visible;">
+                ${grid}
+                <polyline points="${linePoints}"
+                    fill="none"
+                    stroke="#a48656"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+                ${dots}
+                ${labels}
+            </svg>
+        `;
+    }
 }
 updateSalesReport();
     const feedbackForm = document.getElementById("feedbackForm");
