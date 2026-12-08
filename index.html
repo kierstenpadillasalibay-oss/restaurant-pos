@@ -1244,7 +1244,13 @@ header p {
 <aside class="sidebar" id="ownerSidebar">
     <h2>LA MAISON</h2>
 <button class="active" onclick="showSection('dashboard')">Dashboard</button>
+    
         <button onclick="showSection('menu-pos')">Menu &amp; POS</button>
+    
+    <button onclick="showSection('tableManagement')">
+    Table Management
+</button>
+    
         <button onclick="showSection('salesReport')">Sales Report</button>
         <button onclick="showSection('reservation')">Reservations</button>
     
@@ -1679,6 +1685,95 @@ header p {
         </form>
     </div>
 </section>
+         
+<section id="tableManagement" style="display:none; padding:30px; background:#f5f0e8; min-height:100vh;">
+
+    <div style="max-width:1400px; margin:auto;">
+
+        <div style="margin-bottom:28px;">
+            <p style="color:#a58a60; letter-spacing:3px; font-size:12px; font-weight:bold;">LA MAISON • RESTAURANT OPERATIONS</p>
+            <h1 style="color:#30271f; font-family:Georgia,serif; margin:5px 0;">Table Management</h1>
+            <p style="color:#81766c;">Manage dining tables, reservations, and active customer orders.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:28px;">
+
+            <div style="background:white; padding:20px; border-radius:12px; border-left:4px solid #b99a68;">
+                <p style="color:#8b8177; margin:0;">Total Tables</p>
+                <h2 id="tableTotalCount" style="color:#30271f; margin:8px 0;">10</h2>
+            </div>
+
+            <div style="background:white; padding:20px; border-radius:12px; border-left:4px solid #729477;">
+                <p style="color:#8b8177; margin:0;">Available</p>
+                <h2 id="tableAvailableCount" style="color:#527b59; margin:8px 0;">10</h2>
+            </div>
+
+            <div style="background:white; padding:20px; border-radius:12px; border-left:4px solid #bd8756;">
+                <p style="color:#8b8177; margin:0;">Occupied</p>
+                <h2 id="tableOccupiedCount" style="color:#a66d3d; margin:8px 0;">0</h2>
+            </div>
+
+            <div style="background:white; padding:20px; border-radius:12px; border-left:4px solid #8b83a6;">
+                <p style="color:#8b8177; margin:0;">Reserved</p>
+                <h2 id="tableReservedCount" style="color:#756b96; margin:8px 0;">0</h2>
+            </div>
+
+        </div>
+
+        <div style="background:white; padding:22px; border-radius:14px; box-shadow:0 3px 15px rgba(48,39,31,0.06);">
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px;">
+                <div>
+                    <h2 style="color:#30271f; margin:0;">Dining Area</h2>
+                    <p style="color:#8b8177; margin:6px 0 0;">Select a table to manage its status and order.</p>
+                </div>
+
+                <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:13px;">
+                    <span style="color:#527b59;">● Available</span>
+                    <span style="color:#a66d3d;">● Occupied</span>
+                    <span style="color:#756b96;">● Reserved</span>
+                </div>
+            </div>
+
+            <div id="tableGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px;"></div>
+
+        </div>
+
+        <div id="selectedTablePanel" style="display:none; margin-top:24px; background:white; padding:24px; border-radius:14px; box-shadow:0 3px 15px rgba(48,39,31,0.06);">
+
+            <h2 id="selectedTableTitle" style="color:#30271f; font-family:Georgia,serif;">Table Details</h2>
+
+            <p id="selectedTableStatus" style="color:#8b8177;"></p>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+                <button onclick="setTableStatus('Available')" style="padding:11px 18px; border:0; border-radius:7px; background:#e5eee5; color:#527b59; cursor:pointer;">Set Available</button>
+
+                <button onclick="setTableStatus('Occupied')" style="padding:11px 18px; border:0; border-radius:7px; background:#f5e9dc; color:#a66d3d; cursor:pointer;">Set Occupied</button>
+
+                <button onclick="setTableStatus('Reserved')" style="padding:11px 18px; border:0; border-radius:7px; background:#eeeaf5; color:#756b96; cursor:pointer;">Set Reserved</button>
+                <button onclick="showSection('menu-pos')"
+    style="
+        background:#30271f;
+        color:#fff;
+        border:none;
+        padding:13px 22px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+        margin-top:15px;
+    ">
+    Open POS / Add Order
+</button>
+            </div>
+
+            <p style="margin-top:20px; color:#8b8177; font-size:13px;">
+                Table ordering and individual bills will be connected to your existing POS in the next steps.
+            </p>
+
+        </div>
+
+    </div>
+</section>
 <div class="layout" id="menu-pos">
 
     <aside class="categories">
@@ -1707,8 +1802,12 @@ header p {
     </main>
 
 <aside class="order" id="ownerOrderPanel">
-    <h2>Current Order</h2>
+<h2>Current Order</h2>
 
+<p id="activeTableDisplay"
+   style="background:#f5f0e8;color:#8b6f47;padding:10px 12px;border-radius:8px;font-weight:bold;margin:10px 0 15px;">
+    No table selected
+</p>
         <div id="orderList">
             No items added yet.
         </div>
@@ -1922,6 +2021,144 @@ const menu = [
 ];
 
 let order = [];
+ 
+// LA MAISON TABLE MANAGEMENT
+
+let restaurantTables = JSON.parse(
+    localStorage.getItem("laMaisonTables") || "null"
+);
+
+if (!Array.isArray(restaurantTables) || restaurantTables.length !== 10) {
+    restaurantTables = Array.from({ length: 10 }, (_, index) => ({
+        id: index + 1,
+        status: "Available",
+        order: []
+    }));
+}
+
+let selectedTableId = null;
+
+function saveRestaurantTables() {
+    localStorage.setItem(
+        "laMaisonTables",
+        JSON.stringify(restaurantTables)
+    );
+}
+
+
+function renderTables() {
+    const grid = document.getElementById("tableGrid");
+    if (!grid) return;
+
+    const available = restaurantTables.filter(t => t.status === "Available").length;
+    const occupied = restaurantTables.filter(t => t.status === "Occupied").length;
+    const reserved = restaurantTables.filter(t => t.status === "Reserved").length;
+
+    document.getElementById("tableTotalCount").textContent = restaurantTables.length;
+    document.getElementById("tableAvailableCount").textContent = available;
+    document.getElementById("tableOccupiedCount").textContent = occupied;
+    document.getElementById("tableReservedCount").textContent = reserved;
+
+    grid.innerHTML = restaurantTables.map(table => {
+        const colors = {
+            Available: { bg: "#eaf1e9", color: "#527b59", icon: "✓" },
+            Occupied: { bg: "#f7ebdf", color: "#a66d3d", icon: "●" },
+            Reserved: { bg: "#eeeaf5", color: "#756b96", icon: "◆" }
+        };
+
+        const style = colors[table.status] || colors.Available;
+
+        const tableTotal = (table.order || []).reduce(
+            (sum, item) => sum + (Number(item.price) * Number(item.quantity || 1)),
+            0
+        );
+
+        return `
+            <button onclick="selectRestaurantTable(${table.id})"
+                style="
+                    background:${style.bg};
+                    border:2px solid ${selectedTableId === table.id ? '#b99a68' : 'transparent'};
+                    border-radius:12px;
+                    padding:22px 12px;
+                    cursor:pointer;
+                    text-align:center;
+                    min-height:145px;
+                ">
+
+                <div style="font-size:30px;color:${style.color};">♧</div>
+
+                <strong style="display:block;font-size:18px;color:#30271f;margin:8px 0;">
+                    Table ${table.id}
+                </strong>
+
+                <span style="font-size:13px;font-weight:bold;color:${style.color};">
+                    ${style.icon} ${table.status}
+                </span>
+
+                <div style="margin-top:12px;font-size:14px;font-weight:bold;color:#30271f;">
+                    Bill: ₱${tableTotal.toFixed(2)}
+                </div>
+
+            </button>
+        `;
+    }).join("");
+}
+function selectRestaurantTable(tableId) {
+    // Save the previous table's current order
+    if (selectedTableId !== null) {
+        const previousTable = restaurantTables.find(
+            t => t.id === selectedTableId
+        );
+
+        if (previousTable) {
+            previousTable.order = JSON.parse(JSON.stringify(order));
+            saveRestaurantTables();
+        }
+    }
+
+    // Find the newly selected table
+    const table = restaurantTables.find(t => t.id === tableId);
+    if (!table) return;
+
+    selectedTableId = tableId;
+
+    // Display the selected table in POS
+    document.getElementById("activeTableDisplay").textContent =
+        "Currently Serving: Table " + tableId;
+
+    // Restore this table's own order
+    order = JSON.parse(JSON.stringify(table.order || []));
+
+    // Update the POS display
+    updateOrder();
+
+    document.getElementById("selectedTablePanel").style.display = "block";
+    document.getElementById("selectedTableTitle").textContent =
+        "Table " + table.id;
+    document.getElementById("selectedTableStatus").textContent =
+        "Current Status: " + table.status;
+
+    renderTables();
+}
+function setTableStatus(newStatus) {
+    const table = restaurantTables.find(t => t.id === selectedTableId);
+
+    if (!table) {
+        alert("Please select a table first.");
+        return;
+    }
+
+    table.status = newStatus;
+
+    saveRestaurantTables();
+
+    document.getElementById("selectedTableStatus").textContent =
+        "Current Status: " + newStatus;
+
+    renderTables();
+}
+
+saveRestaurantTables();
 
 function displayMenu(category = "all") {
     const menuGrid = document.getElementById("menuGrid");
@@ -1963,6 +2200,7 @@ function showCategory(category) {
     displayMenu(category);
 }
 
+
 function addItem(name, price) {
     const existingItem = order.find(item => item.name === name);
 
@@ -1976,8 +2214,28 @@ function addItem(name, price) {
         });
     }
 
+    // Save the order under the selected table
+    if (selectedTableId !== null) {
+        const table = restaurantTables.find(
+            t => t.id === selectedTableId
+        );
+
+        if (table) {
+            table.order = JSON.parse(JSON.stringify(order));
+            table.status = "Occupied";
+            saveRestaurantTables();
+
+            document.getElementById("selectedTableStatus").textContent =
+                "Current Status: Occupied";
+        }
+
+        renderTables();
+    }
+
     updateOrder();
+    renderTables();
 }
+
 function handleDiscountChange() {
     const discountType = document.getElementById("discountPercent").value;
     const customContainer = document.getElementById("customDiscountContainer");
@@ -2060,19 +2318,57 @@ document.getElementById("total").innerText =
     finalTotal.toFixed(2);
 }
     
+
 function removeItem(index) {
     order.splice(index, 1);
+
+    if (selectedTableId !== null) {
+        const table = restaurantTables.find(
+            t => t.id === selectedTableId
+        );
+
+        if (table) {
+            table.order = JSON.parse(JSON.stringify(order));
+            saveRestaurantTables();
+        }
+    }
+
     updateOrder();
+    renderTables();
 }
 
-function clearOrder() {
-order = [];
 
-document.getElementById("discountPercent").value = "0";
-document.getElementById("customDiscountPercent").value = "";
-document.getElementById("customDiscountContainer").style.display = "none";
-    
-updateOrder();
+function clearOrder() {
+    order = [];
+
+    // Reset the selected table after clearing or checkout
+    if (selectedTableId !== null) {
+        const table = restaurantTables.find(
+            t => t.id === selectedTableId
+        );
+
+        if (table) {
+            table.order = [];
+            table.status = "Available";
+            saveRestaurantTables();
+        }
+
+        selectedTableId = null;
+
+        const activeTable = document.getElementById("activeTableDisplay");
+        if (activeTable) {
+            activeTable.textContent = "No table selected";
+        }
+
+        const selectedPanel = document.getElementById("selectedTablePanel");
+        if (selectedPanel) {
+            selectedPanel.style.display = "none";
+        }
+    }
+
+    document.getElementById("discountPercent").value = "0";
+    document.getElementById("customDiscountPercent").value = "";
+    document.getElementById("customDiscountContainer").style.display = "none";
 
     document.getElementById("amountPaid").value = "";
     document.getElementById("changeAmount").textContent = "0.00";
@@ -2080,8 +2376,10 @@ updateOrder();
     document.querySelector(
         'input[name="paymentMethod"][value="Cash"]'
     ).checked = true;
-}
 
+    updateOrder();
+    renderTables();
+}
 function checkout() {
     if (order.length === 0) {
         alert("Please add an item first.");
@@ -2219,6 +2517,8 @@ updateOwnerDashboard();
 
 
 displayMenu();
+renderTables();
+
 const reservationForm = document.getElementById("reservationForm");
 
 reservationForm.addEventListener("submit", async function(event) {
@@ -3083,6 +3383,7 @@ chatMessages.appendChild(reply);
 function showSection(sectionId) {
     const sections = [
         'dashboard',
+        'tableManagement',
         'home',
         'menu-pos',
         'salesReport',
