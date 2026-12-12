@@ -2634,16 +2634,13 @@ import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orde
   window.firebaseAuth = auth;
     window.firebaseDb = db;
 window.saveReservationToFirebase = async function (reservation) {
-  const reservationRef = doc(collection(db, "reservations"));
-  await setDoc(reservationRef, {
-    reservationCode: reservationRef.id,
+  const reservationRef = await addDoc(collection(db, "reservations"), {
     name: reservation.name,
     phone: reservation.phone,
     date: reservation.date,
     time: reservation.time,
     guests: reservation.guests,
     status: "Pending",
-    assignedTable: null,
     createdAt: serverTimestamp()
   });
   return reservationRef.id;
