@@ -2591,7 +2591,7 @@ const reservationCode = await window.saveReservationToFirebase({
 
         message.textContent =
             "Thank you, " + name +
-            "! Your request is Pending. Save this reservation code to check its status: " +
+            "! Your reservation is CONFIRMED. Please save this reservation code for your reference: " +
             reservationCode;
         this.reset();
     } catch (error) {
@@ -2640,7 +2640,7 @@ window.saveReservationToFirebase = async function (reservation) {
     date: reservation.date,
     time: reservation.time,
     guests: reservation.guests,
-    status: "Pending",
+    status: "Confirmed",
     createdAt: serverTimestamp()
   });
   return reservationRef.id;
